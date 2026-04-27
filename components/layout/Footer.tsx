@@ -7,14 +7,15 @@ const LINKS = {
   product: [
     { label: "Özellikler", href: "#features" },
     { label: "Nasıl Çalışır", href: "#how-it-works" },
+    { label: "Bekleme Listesi", href: "#waitlist" },
     { label: "Güvenlik", href: "#safety" },
     { label: "SSS", href: "#faq" },
   ],
   legal: [
-    { label: "Gizlilik Politikası", href: "#" },
-    { label: "Kullanım Koşulları", href: "#" },
-    { label: "Çerez Politikası", href: "#" },
-    { label: "KVKK", href: "#" },
+    { label: "Gizlilik Politikası", href: "/privacy-policy" },
+    { label: "Kullanım Koşulları", href: "/terms-of-use" },
+    { label: "Çerez Politikası", href: "/cookie-policy" },
+    { label: "KVKK Aydınlatma Metni", href: "/kvkk" },
   ],
 };
 
@@ -22,27 +23,25 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/8 bg-[#060608]">
       {/* Fuel calculator redirect block */}
-      <div className="border-b border-white/8 py-16">
+      <div className="border-b border-white/8 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="rounded-3xl border border-white/10 bg-white/3 backdrop-blur-sm p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
+          <div className="rounded-2xl border border-white/10 bg-white/3 backdrop-blur-sm p-5 sm:p-6">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8">
               <div className="lg:flex-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-300 text-xs font-semibold mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-white/55 text-xs font-semibold mb-3">
                   <ExternalLink className="w-3.5 h-3.5" />
-                  Harici Hesaplayıcı
+                  İkincil yardımcı bağlantı
                 </div>
-                <h3 className="text-2xl font-extrabold text-white mb-3 leading-tight">
-                  Yakıt Maliyeti Hesaplama
-                  <br />
-                  yeni sekmede açılır
+                <h3 className="text-xl font-extrabold text-white mb-2 leading-tight">
+                  Yakıt maliyeti hesaplayıcı
                 </h3>
-                <p className="text-sm text-white/40 leading-relaxed max-w-2xl">
-                  DriveParty içindeki eski yakıt hesaplama kaldırıldı. Yakıt maliyeti için
-                  yolculukmaliyetim.com aracını tek tıkla açıp hesaplamaya devam edebilirsin.
+                <p className="text-sm text-white/40 leading-relaxed max-w-xl">
+                  Sosyal sürüş planının yanında yaklaşık maliyet görmek istersen
+                  yolculukmaliyetim.com aracını yeni sekmede açabilirsin.
                 </p>
               </div>
               <div className="lg:w-auto lg:flex-shrink-0">
-                <FuelCalculatorCTA size="lg" className="w-full lg:w-auto min-w-[220px]" />
+                <FuelCalculatorCTA size="md" label="Open Fuel Calculator" className="w-full lg:w-auto min-w-[220px]" />
               </div>
             </div>
           </div>
@@ -59,7 +58,7 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-white" strokeWidth={2.5} />
               </div>
               <span className="text-xl font-extrabold tracking-tight text-white">
-                Drive<span className="text-gradient">Party</span>
+                Drive <span className="text-gradient">Party</span>
               </span>
             </a>
             <p className="text-sm text-white/35 leading-relaxed mb-6">
@@ -67,10 +66,10 @@ export default function Footer() {
               yola çık, güzergahı koordine et, haritada birlikte ilerle. Çok yakında.
             </p>
             <a
-              href="mailto:contact@minimath.dev"
+              href="mailto:contact@driveparty.online"
               className="text-sm text-white/40 hover:text-white/70 transition-colors"
             >
-              contact@minimath.dev
+              contact@driveparty.online
             </a>
           </div>
 

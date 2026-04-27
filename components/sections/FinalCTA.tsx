@@ -1,11 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Bell, Smartphone } from "lucide-react";
 import Button from "@/components/ui/Button";
-import AppleIcon from "@/components/ui/AppleIcon";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
 
 export default function FinalCTA() {
+  const scrollToWaitlist = () => {
+    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section className="py-32 relative overflow-hidden">
       {/* Glow bg */}
@@ -38,7 +42,7 @@ export default function FinalCTA() {
           <br />
           <span className="text-gradient">Daha akıllı planla.</span>
           <br />
-          Parti yap.
+          Birlikte var.
         </motion.h2>
 
         <motion.p
@@ -59,11 +63,11 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-wrap gap-4 justify-center"
         >
-          <Button variant="primary" size="lg" className="min-w-[200px]">
-            <AppleIcon className="w-5 h-5" />
-            Yakında App Store&apos;da
+          <Button variant="primary" size="lg" className="min-w-[200px]" onClick={scrollToWaitlist}>
+            <Bell className="w-5 h-5" />
+            Join the Waitlist
           </Button>
-          <FuelCalculatorCTA size="lg" className="min-w-[200px]" />
+          <FuelCalculatorCTA size="lg" label="Open Fuel Calculator" className="min-w-[200px]" />
         </motion.div>
 
         {/* App store coming soon */}
@@ -77,11 +81,14 @@ export default function FinalCTA() {
           {["App Store", "Google Play"].map((store) => (
             <div
               key={store}
-              className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 opacity-60 cursor-default select-none"
+              aria-disabled="true"
+              className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white/4 border border-white/10 opacity-60 cursor-not-allowed select-none"
             >
-              <div className="w-6 h-6 rounded-lg bg-white/20" />
+              <div className="w-6 h-6 rounded-lg bg-white/12 flex items-center justify-center">
+                <Smartphone className="w-3.5 h-3.5 text-white/50" />
+              </div>
               <div className="text-left">
-                <p className="text-[10px] text-white/40">Yakında</p>
+                <p className="text-[10px] text-white/40">Coming Soon</p>
                 <p className="text-sm font-bold text-white leading-none">{store}</p>
               </div>
             </div>

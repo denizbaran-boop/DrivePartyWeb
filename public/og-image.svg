@@ -1,0 +1,31 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#080810"/>
+  <circle cx="920" cy="122" r="280" fill="#2563EB" fill-opacity="0.16"/>
+  <circle cx="390" cy="280" r="360" fill="#7C3AED" fill-opacity="0.18"/>
+  <path d="M0 500C220 420 330 575 560 455C760 350 892 418 1200 310" stroke="#6366F1" stroke-opacity="0.38" stroke-width="6"/>
+  <g transform="translate(88 86)">
+    <rect width="88" height="88" rx="24" fill="url(#iconGrad)"/>
+    <path d="M44 18C26.6 18 12.5 32.1 12.5 49.5C12.5 74.7 44 104 44 104C44 104 75.5 74.7 75.5 49.5C75.5 32.1 61.4 18 44 18Z" fill="white" transform="scale(.72) translate(17 7)"/>
+    <circle cx="44" cy="43" r="9" fill="#7C3AED"/>
+  </g>
+  <text x="196" y="146" fill="white" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800">Drive Party</text>
+  <text x="88" y="292" fill="white" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="900">Sosyal sürüş ve konvoy</text>
+  <text x="88" y="374" fill="white" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="900">koordinasyonu</text>
+  <text x="92" y="454" fill="#C4B5FD" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">Canlı konum, ortak rota ve grup yolculukları. Çok yakında.</text>
+  <g transform="translate(842 208)">
+    <rect width="214" height="340" rx="42" fill="#111122" stroke="white" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="15" y="16" width="184" height="308" rx="32" fill="#0D1B2A"/>
+    <path d="M38 242C80 192 102 178 124 144C142 116 154 94 176 60" stroke="#8B6BFF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="38" cy="242" r="11" fill="#7C3AED" stroke="white" stroke-width="4"/>
+    <circle cx="124" cy="144" r="9" fill="#10B981" stroke="white" stroke-width="4"/>
+    <circle cx="176" cy="60" r="11" fill="#F59E0B" stroke="white" stroke-width="4"/>
+    <rect x="34" y="258" width="146" height="42" rx="16" fill="black" fill-opacity="0.55"/>
+    <text x="50" y="284" fill="white" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800">3 üye aktif</text>
+  </g>
+  <defs>
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+</svg>

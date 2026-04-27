@@ -7,35 +7,31 @@ import { ChevronDown } from "lucide-react";
 const FAQS = [
   {
     q: "Drive Party nedir?",
-    a: "Drive Party, arkadaşlarınızla grup sürüşleri organize etmenizi sağlayan sosyal bir sürüş uygulamasıdır. Parti oluşturabilir, üyeleri haritada takip edebilir ve ortak rotada birlikte ilerleyebilirsiniz. Herkes kendi aracını sürer, ama hepiniz senkronize yolculuk yaparsınız.",
+    a: "Drive Party, arkadaşlarınla grup sürüşleri organize etmeyi kolaylaştıran sosyal sürüş uygulamasıdır. Grup oluşturabilir, davet linki paylaşabilir, canlı konumla birbirinizi görebilir ve ortak rotada ilerleyebilirsiniz.",
   },
   {
-    q: "Yakıt hesaplama nerede yapılıyor?",
-    a: "Drive Party içindeki eski yakıt hesaplayıcı kaldırıldı. Yakıt hesaplama butonları sizi doğrudan yolculukmaliyetim.com sitesine yönlendirir ve hesaplama yeni sekmede açılır.",
+    q: "Uygulama ne zaman yayınlanacak?",
+    a: "Drive Party iOS ve Android için geliştirme aşamasında. Bekleme listesine katıldığında lansman duyurusunu ve uygun olduğunda private beta davetlerini e-posta ile alırsın.",
   },
   {
-    q: "Drive Party içinde yakıt fiyatı gösteriliyor mu?",
-    a: "Hayır. Drive Party artık yakıt fiyatı çekmez ve in-site fiyat metrikleri göstermez. Yakıt hesaplama için yönlendirme bağlantısı kullanılır.",
+    q: "Bekleme listesine katılmak ücretli mi?",
+    a: "Hayır. Bekleme listesine katılmak ücretsizdir. E-posta adresini yalnızca lansman, beta ve önemli ürün güncellemeleri için kullanırız; istediğin zaman abonelikten çıkabilirsin.",
   },
   {
-    q: "Hesaplayıcı ne için kullanılır?",
-    a: "Yakıt hesaplama bağlantısı, rota öncesi yaklaşık maliyet planlaması yapmak isteyen kullanıcıları harici hesaplama aracına yönlendirmek için sunulur.",
+    q: "Konum paylaşımım nasıl çalışır?",
+    a: "Konum paylaşımı yalnızca aktif sürüş grubu içinde ve sürüş sırasında kullanılacak şekilde tasarlanıyor. Herkese açık veya sürekli takip amaçlı bir konum paylaşımı hedeflenmiyor.",
   },
   {
-    q: "Elektrikli araç desteği var mı?",
-    a: "Evet. Yakıt türü seçenekleri ve hesaplama detayları, yönlendirilen harici hesaplama aracında sunulur.",
+    q: "Yakıt hesaplayıcı Drive Party'nin parçası mı?",
+    a: "Hayır. Yakıt hesaplama ikincil bir yardımcı bağlantıdır ve yolculukmaliyetim.com üzerinde yeni sekmede açılır. Drive Party'nin ana odağı sosyal sürüş, canlı konum ve grup koordinasyonudur.",
   },
   {
-    q: "Konum paylaşımım gizli mi?",
-    a: "Kesinlikle. Konumunuz yalnızca aktif olduğunuz partinin üyeleriyle paylaşılır. Partiyi terk ettiğinizde ya da sürüş bittiğinde paylaşım otomatik olarak durur. Herkese açık veya sürekli takip söz konusu değildir.",
+    q: "Uygulama ücretsiz mi olacak?",
+    a: "Temel sosyal sürüş özelliklerinin ücretsiz sunulması planlanıyor. Gelecekte daha büyük gruplar veya gelişmiş özellikler için isteğe bağlı planlar duyurulabilir.",
   },
   {
-    q: "Mevcut bir partiye katılabilir miyim?",
-    a: "Evet. Parti oluşturucu size bir davet linki verir. Bu linke tıklamanız veya parti kodunu girmeniz yeterlidir. Açık partiler için anlık katılım, kapalı partiler için onay sistemi mevcuttur.",
-  },
-  {
-    q: "Uygulama ücretsiz mi?",
-    a: "Drive Party'nin temel özellikleri ücretsizdir. Gelecekte premium parti boyutları ve gelişmiş analitik gibi özellikler için isteğe bağlı abonelik planı sunulabilir.",
+    q: "App Store ve Google Play linkleri neden kapalı?",
+    a: "Uygulama henüz yayınlanmadığı için mağaza butonları Coming Soon olarak gösteriliyor. Yayınlandığında bekleme listesindeki kullanıcılara doğrudan haber verilecek.",
   },
 ];
 
@@ -72,7 +68,10 @@ export default function FAQ() {
               className="rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm overflow-hidden"
             >
               <button
+                id={`faq-button-${i}`}
                 onClick={() => setOpen(open === i ? null : i)}
+                aria-expanded={open === i}
+                aria-controls={`faq-panel-${i}`}
                 className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
               >
                 <span className="font-semibold text-white/85 text-sm leading-snug">{faq.q}</span>
@@ -84,6 +83,9 @@ export default function FAQ() {
               <AnimatePresence initial={false}>
                 {open === i && (
                   <motion.div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${i}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}

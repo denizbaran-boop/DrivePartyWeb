@@ -20,7 +20,7 @@ const FEATURES = [
   {
     icon: MapPin,
     title: "Canlı Harita Varlığı",
-    desc: "Parti üyelerini gerçek zamanlı haritada gör. Kim nerede, ne zaman gelecek — her şey tek ekranda.",
+    desc: "Grup üyelerini gerçek zamanlı haritada gör. Kim nerede, ne zaman gelecek, her şey tek ekranda.",
     color: "text-brand-400",
     bg: "bg-brand-500/10",
     border: "border-brand-500/20",
@@ -38,7 +38,7 @@ const FEATURES = [
   {
     icon: Wallet,
     title: "Sürüş Maliyet Tahmini",
-    desc: "Rotanı planlarken yaklaşık yakıt maliyetini önceden hesapla. Sürpriz olmadan yola çık.",
+    desc: "Yola çıkmadan önce yaklaşık maliyeti planlamak için harici yakıt hesaplayıcıyı aç.",
     color: "text-blue-400",
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
@@ -74,7 +74,7 @@ const FEATURES = [
   {
     icon: Navigation,
     title: "Anlık Yol Durumu",
-    desc: "Hangi üye ne zaman varır? Anlık ETAs ve trafik bildirimleri.",
+    desc: "Hangi üye ne zaman varır? Tahmini varış süreleri ve yol durumu tek ekranda.",
     color: "text-orange-400",
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",

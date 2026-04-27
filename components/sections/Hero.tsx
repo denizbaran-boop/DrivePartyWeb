@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Users, Route, Zap } from "lucide-react";
+import { Bell, MapPin, Users, Route, Zap } from "lucide-react";
 import Button from "@/components/ui/Button";
-import AppleIcon from "@/components/ui/AppleIcon";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
 
 const FLOAT_CARDS = [
@@ -51,11 +50,15 @@ const FLOAT_CARDS = [
 
 const PILLARS = [
   { label: "Gizlilik öncelikli tasarım" },
-  { label: "Gerçek zamanlı parti koordinasyonu" },
+  { label: "Gerçek zamanlı grup koordinasyonu" },
   { label: "Rota bazlı maliyet tahmini" },
 ];
 
 export default function Hero() {
+  const scrollToWaitlist = () => {
+    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
       {/* Background glows */}
@@ -74,9 +77,9 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-w-0">
           {/* Left — copy */}
-          <div>
+          <div className="min-w-0">
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -85,7 +88,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-300 text-sm font-semibold mb-8"
             >
               <div className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
-              Çok Yakında — Bekleme Listesine Katıl
+              iOS ve Android için çok yakında
             </motion.div>
 
             {/* Headline */}
@@ -93,7 +96,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white mb-6"
+              className="text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white mb-6"
             >
               Her sürüşü
               <br />
@@ -109,10 +112,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg text-white/50 leading-relaxed mb-10 max-w-lg"
+              className="text-base sm:text-lg text-white/50 leading-relaxed mb-10 max-w-lg"
             >
-              Arkadaşlarınla parti oluştur, haritada birbirinizi görün ve ortak rotada
-              birlikte ilerleyin. Drive Party çok yakında geliyor.
+              Arkadaşlarınla sürüş grupları oluştur, canlı konum paylaş ve ortak rotada
+              birlikte ilerleyin. Drive Party private beta için hazırlanıyor.
             </motion.p>
 
             {/* CTAs */}
@@ -120,13 +123,13 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-3 mb-10"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-10"
             >
-              <Button variant="primary" size="lg">
-                <AppleIcon className="w-5 h-5" />
-                Yakında App Store&apos;da
+              <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={scrollToWaitlist}>
+                <Bell className="w-5 h-5" />
+                Join the Waitlist
               </Button>
-              <FuelCalculatorCTA size="lg" />
+              <FuelCalculatorCTA size="lg" label="Open Fuel Calculator" className="w-full sm:w-auto" />
             </motion.div>
 
             {/* Pre-launch pillars */}
@@ -149,7 +152,7 @@ export default function Hero() {
           </div>
 
           {/* Right — phone mockup */}
-          <div className="relative flex items-center justify-center">
+          <div className="relative flex items-center justify-center min-w-0">
             {/* Main phone */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 30 }}
@@ -278,7 +281,7 @@ export default function Hero() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.4 + card.delay }}
-                  className={`absolute ${card.position} z-10`}
+                  className={`hidden sm:block absolute ${card.position} z-10`}
                   style={{ animation: `float ${5 + i}s ease-in-out infinite`, animationDelay: `${i * 0.7}s` }}
                 >
                   <div className={`flex items-center gap-3 px-4 py-3 rounded-2xl border backdrop-blur-xl bg-gradient-to-br ${card.color} ${card.border} shadow-xl`}>

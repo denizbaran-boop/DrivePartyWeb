@@ -28,7 +28,7 @@ const USE_CASES = [
     emoji: "🏔️",
     title: "Yol Gezisi Konvoyu",
     desc: "Birden fazla araçla çıktığınız uzun yolculuklarda hepiniz aynı haritadasınız.",
-    tags: ["Road Trip", "Konvoy", "Macera"],
+    tags: ["Yol Gezisi", "Konvoy", "Macera"],
     gradient: "from-amber-600/20 to-orange-600/20",
     border: "border-amber-500/25",
   },
@@ -71,7 +71,7 @@ export default function UseCases() {
             <span className="text-gradient"> mükemmel uyum.</span>
           </h2>
           <p className="text-lg text-white/40 max-w-xl mx-auto">
-            Gece çıkışından kampüs konvoyuna, yol gezisinden festival sürüşüne — Drive Party her senaryoya uyar.
+            Arkadaş konvoyundan kampüs sürüşüne, yol gezisinden festival buluşmasına kadar grup yolculuklarını kolaylaştırır.
           </p>
         </motion.div>
 

@@ -2,10 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, MapPin, Calculator, ExternalLink } from "lucide-react";
+import { Menu, X, ChevronDown, MapPin, Calculator, ExternalLink, Bell } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
-import AppleIcon from "@/components/ui/AppleIcon";
 
 const NAV_LINKS = [
   { label: "Özellikler", href: "#features" },
@@ -19,6 +18,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const calcRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -37,8 +37,35 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handler);
   }, [calcOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [mobileOpen]);
+
+  const scrollToWaitlist = () => {
+    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setMobileOpen(false);
+  };
+
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
           ? "py-2 backdrop-blur-2xl bg-black/40 border-b border-white/8 shadow-lg shadow-black/20"
@@ -52,7 +79,7 @@ export default function Navbar() {
             <MapPin className="w-4.5 h-4.5 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-xl font-extrabold tracking-tight text-white">
-            Drive<span className="text-gradient">Party</span>
+            Drive <span className="text-gradient">Party</span>
           </span>
         </a>
 
@@ -102,7 +129,7 @@ export default function Navbar() {
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-white">Yakıt Hesaplayıcı</p>
                     <p className="text-xs text-white/45 mt-1 leading-relaxed">
-                      Eski DriveParty içi hesaplama kaldırıldı. Yakıt hesaplamayı yeni sekmede
+                      Yakıt maliyetini Drive Party dışındaki hesaplama aracında yeni sekmede
                       yolculukmaliyetim.com üzerinden açabilirsin.
                     </p>
                   </div>
@@ -115,10 +142,10 @@ export default function Navbar() {
 
         {/* CTAs */}
         <div className="hidden lg:flex items-center gap-2 ml-4 xl:ml-2">
-          <FuelCalculatorCTA size="sm" />
-          <Button variant="primary" size="sm">
-            <AppleIcon className="w-4 h-4" />
-            Yakında
+          <FuelCalculatorCTA size="sm" label="Yakıt Hesapla" />
+          <Button variant="primary" size="sm" onClick={scrollToWaitlist}>
+            <Bell className="w-4 h-4" />
+            Join Waitlist
           </Button>
         </div>
 
@@ -126,7 +153,9 @@ export default function Navbar() {
         <button
           className="ml-auto lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white/70 hover:text-white"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Menüyü aç"
+          aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -136,6 +165,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -154,6 +184,13 @@ export default function Navbar() {
                     {link.label}
                   </a>
                 ))}
+                <a
+                  href="#waitlist"
+                  onClick={() => setMobileOpen(false)}
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/8 transition-all"
+                >
+                  Bekleme Listesi
+                </a>
               </nav>
               <div className="border-t border-white/8 pt-4 rounded-2xl bg-white/4 border border-white/10 p-4">
                 <p className="text-xs font-bold text-white/40 uppercase tracking-wider mb-2">
@@ -165,9 +202,9 @@ export default function Navbar() {
                 <FuelCalculatorCTA className="w-full" />
               </div>
               <div className="flex flex-col gap-2 pt-2">
-                <Button variant="primary" className="w-full">
-                  <AppleIcon className="w-4 h-4" />
-                  Yakında App Store&apos;da
+                <Button variant="primary" className="w-full" onClick={scrollToWaitlist}>
+                  <Bell className="w-4 h-4" />
+                  Join the Waitlist
                 </Button>
               </div>
             </div>

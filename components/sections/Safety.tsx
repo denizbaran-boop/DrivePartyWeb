@@ -31,8 +31,8 @@ const SAFETY_ITEMS = [
   },
   {
     icon: Lock,
-    title: "Şifreli Parti Seçeneği",
-    desc: "Partine davet linki olmadan kimse katılamaz. Davet bazlı kontrol tamamen sende.",
+    title: "Davetle Katılım",
+    desc: "Davet linki veya kod olmadan kimse gruba katılamaz. Katılım kontrolü sende kalır.",
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
@@ -76,12 +76,16 @@ export default function Safety() {
               <span className="text-gradient">senin kontrolünde.</span>
             </h2>
             <p className="text-lg text-white/45 leading-relaxed mb-8 max-w-lg">
-              Drive Party, mahremiyet odaklı tasarlanmıştır. Konum paylaşımı sadece
-              aktif parti süresince ve yalnızca o partinin üyeleriyle gerçekleşir.
+              Drive Party, mahremiyet odaklı konum paylaşımı için tasarlanıyor. Konum paylaşımı sadece
+              aktif sürüş süresince ve yalnızca ilgili grup üyeleriyle gerçekleşir.
               Sürüş biter, paylaşım biter.
             </p>
             <div className="flex flex-wrap gap-3">
-              {["Uçtan uca şifreleme", "KVKK uyumlu", "Türkiye sunucuları"].map((badge) => (
+              {[
+                "Privacy-focused location sharing",
+                "Aktif sürüşte paylaşım",
+                "KVKK ilkeleri gözetilerek tasarlanıyor",
+              ].map((badge) => (
                 <span
                   key={badge}
                   className="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-semibold text-white/60"
