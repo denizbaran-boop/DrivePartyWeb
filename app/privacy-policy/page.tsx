@@ -14,16 +14,17 @@ export default function PrivacyPolicyPage() {
       sections={[
         {
           title: "Toplanan bilgiler",
-          body: "Bekleme listesine katıldığında e-posta adresini toplarız. Uygulama yayına alındığında grup sürüşleri için hesap bilgileri, davet bağlantıları, sürüş grubu tercihleri ve konum verileri işlenebilir. Konumunu kullanan başlıca özellikler aşağıda anlatılır.",
+          body: "Bekleme listesine katıldığında e-posta adresini toplarız. Uygulama yayına alındığında hesap bilgileri, davet bağlantıları, sürüş grubu tercihleri, konum verileri ve kaydedilen yolculuklar işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler aşağıda anlatılır.",
         },
         {
           title: "Konum paylaşımı",
           body: [
             "Canlı konumun herkese açık değildir. Kimin görebileceği kullandığın özelliğe bağlıdır. Paylaşılan konumlar sunucumuzda (Supabase altyapısı) tutulur.",
-            "Sürüş grupları: Aktif bir grup sürüşü boyunca konumun, hızın ve yönün, telefonun kilitliyken de, o gruptaki üyelere canlı gösterilir. Bu, sürüş başlatıldığında kendiliğinden başlar ve “Konumu Paylaş” anahtarından bağımsızdır. Sürüş bittiğinde ya da gruptan ayrıldığında üyeler konumunu bu yolla artık göremez. Üyelerin telefonları, rotayı ve varış süresini hesaplamak için birbirinin konumunu Apple Haritalar servisine gönderir.",
-            "Arkadaşlar: Gizlilik ayarlarındaki “Konumu Paylaş” anahtarını açarsan konumun, hızın ve yönün, uygulama açıkken ve navigasyon sürerken (telefonun kilitliyken de) arkadaşlarına gösterilir. Aktif bir grup sürüşünde canlı konumunu yalnızca o gruptakiler görür. “Sürüşte Paylaş” ayrı bir anahtardır ve sen açana kadar kapalıdır. Bunu da açarsan arkadaşların, kaydedilen yolculuklarda telefonun kilitliyken de arabanı görür. “Konumu Sadece Haritada Kullan” ayarı canlı paylaşımı Harita sekmesinin seçili olduğu zamanla sınırlar; daha önce paylaşılan son konumunu ve park yerini silmez.",
+            "Sürüş grupları: Aktif bir grup sürüşü boyunca konumun, hızın ve yönün, telefonun kilitliyken de, o gruptaki üyelere canlı gösterilir. Bu, sürüş başlatıldığında kendiliğinden başlar ve “Konumu Paylaş” anahtarından bağımsızdır. Grubu kuran kişi sürüşü bitirdiğinde ya da sen gruptan ayrıldığında üyeler konumunu bu yolla artık göremez. Varış noktasına ulaşman bu paylaşımı kendiliğinden durdurmaz. Üyelerin telefonları, rotayı ve varış süresini hesaplamak için birbirinin konumunu Apple Haritalar servisine gönderir.",
+            "Arkadaşlar: Gizlilik ayarlarındaki “Konumu Paylaş” anahtarını açarsan konumun, hızın ve yönün, uygulama açıkken ve navigasyon sürerken (telefonun kilitliyken de) arkadaşlarına gösterilir. Aktif bir grup sürüşünde bu anahtar açık olsa da canlı konumunu arkadaşların değil, o gruptakiler görür. “Sürüşte Paylaş” ayrı bir anahtardır ve sen açana kadar kapalıdır. Bunu da açarsan arkadaşların, kaydedilen yolculuklarda telefonun kilitliyken de arabanı görür. “Konumu Sadece Haritada Kullan” ayarı canlı paylaşımı Harita sekmesinin seçili olduğu zamanla sınırlar; daha önce paylaşılan son konumunu ve park yerini silmez.",
             "Saklama: Bu paylaşımlar için sunucuda yalnızca son konumun tutulur. Arkadaşların, uygulamayı kapattıktan sonra da silinene kadar bu son konumu görebilir. Yeni konum gönderilmezse son konumun yaklaşık 24 saat sonra silinir. “Konumu Paylaş” anahtarını kapattığında arkadaşlarına gösterilen konum silinir. O sırada internet yoksa uygulama birkaç dakika boyunca yeniden dener, yine olmazsa internet varken bir sonraki açılışında siler.",
             "Park edilen araç: Park yerini haritada elle işaretlersen, “Konumu Paylaş” kapalı olsa da arkadaşların ve aktif sürüş grubundaki üyeler bu yeri görebilir. Yolculuk sonunda otomatik işaretlenen park yeri yalnızca “Konumu Paylaş” açıkken paylaşılır. Paylaşılan park yeri, işareti kaldırdığında ya da uygulama aracın oradan ayrıldığını algıladığında sunucudan silinir. Ayrılış algılanmazsa sen işareti kaldırana kadar kalır.",
+            "Yol bildirimleri: Haritadan ya da CarPlay’den kaza, radar gibi bir yol bildirimi gönderirsen bildirimin türü ve yeri, süresi dolana kadar diğer Drive Party kullanıcılarına gösterilir.",
           ].join("\n\n"),
         },
         {
@@ -34,6 +35,33 @@ export default function PrivacyPolicyPage() {
             "Ne kadar sürer: Süreyi sen seçersin (tek bir yolculuk, 1 saat ile 3 gün arasında bir süre ya da sen kapatana kadar). Kabul edildiği sırada süren yolculuk da görünür. Süre dolmadan başlayan bir yolculuk bitene kadar görünür. Biten yolculuk haritada yaklaşık 10 dakika, en fazla 30 dakika daha kalır. Süren bir paylaşımı, internet bağlantın varken istediğin an durdurabilirsin. Birini arkadaş listenden çıkarmak bu paylaşımı durdurmaz.",
             "Bağlantı: Bağlantıyı Drive Party hesabıyla ilk kabul eden kişi kullanır. Bu kişinin arkadaş listende olması gerekmez. Bağlantıyı hesabıyla açan kişi, kabul etmeden önce adını, kullanıcı adını ve profil fotoğrafını görür. Kabul edilmeyen bağlantı 7 gün sonra geçersiz olur.",
             "Saklama: Yolculuğun son durumu ve geçtiğin yol sunucumuzda (Supabase altyapısı) tutulur. Paylaşımı durdurduğunda yolculuğu görebilecek başka kimse kalmadıysa hemen, diğer durumlarda son güncellemeden yaklaşık 24 saat sonra silinir. Karşı tarafa anlık iletilen konum mesajlarının kopyaları bu altyapıda birkaç gün daha kalabilir. Kiminle ne zaman paylaştığının kaydı, paylaşım bittikten yaklaşık 30 gün sonra silinir.",
+          ].join("\n\n"),
+        },
+        {
+          title: "Yolculuk geçmişi",
+          body: [
+            "Drive Party yolculuklarını kaydeder ve geçmişini sana gösterir. Kaydı “Başlat” düğmesiyle kendin başlatabilirsin. “Yolculukları otomatik kaydet” de başlangıçta açıktır: kayıt CarPlay bağlandığında, aracın ses sistemine bağlıyken yola çıktığında ya da navigasyon açıkken araç hareket ettiğinde kendiliğinden başlar ve telefonun kilitliyken de sürer. “Hareketten otomatik kayıt” açıksa bir araçta olduğun algılandığında da başlar. Bu ayar, “Her Zaman” konum izniyle Hareket ve Fitness iznini verdiysen, sen değiştirmedikçe açıktır. Çok kısa yolculuklar (kendiliğinden biten kayıtlarda 500 metrenin altı) genellikle ayrı bir yolculuk olarak saklanmaz; az önce biten bir yolculuğun devamıysa ona eklenir.",
+            "Neler kaydedilir: Geçtiğin yol, başlangıç ve bitiş yeri, saatler, süre, mesafe, yol boyunca hızın, en yüksek hız, duraklamalar, sert fren ve hızlanmalar ile yerleri, aracın, yakıt tüketimi ve maliyeti, yolculuğun türü ve amacı. Sert fren ve hızlanmalar hızındaki değişimden bulunur ve telefonun hareket sensörüyle doğrulanır. “Motor durunca duraklat” açıksa motorun çalışıp çalışmadığı da hareket sensörüyle algılanır. Sensörün ham verisi sunucumuza gönderilmez ve bunun için mikrofon kullanılmaz.",
+            "Kimler görür: Kayıtlar telefonunda ve hesabına bağlı olarak sunucumuzda (Supabase altyapısı) tutulur. Arkadaşların ve sürüş grubundaki üyeler yolculuk geçmişini göremez. Bir yolculuğu Yol Akışı’nda paylaşırsan gönderiyi arkadaşların görür; gönderideki görsel ise bağlantısını bilen herkes tarafından açılabilir. Yolculuğu PDF ya da görsel olarak gönderirsen gönderdiğin kişiler görür.",
+            "Saklama: Yolculuk kayıtları için bir süre sınırı yoktur; sen silene ya da hesabını silene kadar sunucumuzda kalır. Bir yolculuğu internet yokken silersen, sunucudan bağlantı geldiğinde silinir. Yol Akışı’nda paylaştığın gönderi yolculukla birlikte silinmez, genellikle 30 gün sonra silinir. Çıkış yaptığında telefondaki kayıtlar silinir, sunucudakiler kalır. O ana kadar sunucuya yüklenmemiş yolculuklar kaybolur, internet yokken sildiğin bir yolculuk ise sunucuda kalabilir. Yeniden giriş yaptığında uygulama son 50 yolculuğunu gösterir.",
+            "Otomatik kaydı “Sürüş ayarları” içindeki “Yolculuk kaydı” bölümünden kapatabilirsin. Kapalıyken yalnızca senin başlattığın yolculuklar kaydedilir.",
+          ].join("\n\n"),
+        },
+        {
+          title: "Kaza algılama ve acil durum uyarısı",
+          body: [
+            "“Kaza sonrası arkadaşlarını uyar” bir Pro özelliğidir ve sen açana kadar kapalıdır. Açıksa, uygulama konumunu kullanırken (örneğin yolculuk kaydı sırasında) telefonun hareket sensörü ve hızın izlenir. Uygulama bir yolculuk için arka planda kendiliğinden başladıysa kaza algılama, sen uygulamayı internet varken açana kadar çalışmayabilir. Değerlendirme telefonunda yapılır, sensör verisi sunucumuza gönderilmez. Her kazanın algılanacağı garanti edilmez.",
+            "Sert bir darbe ve ardından ani duruş algılanırsa 15 saniyelik bir geri sayım başlar. Ana sayfadaki acil durum düğmesi de aynı geri sayımı başlatır; bu düğme de Pro özelliğidir ve ayardan bağımsız çalışır. Geri sayım uygulamanın ekranında gösterilir ve oradan iptal edilir. Telefonun kilitliyken bunun için ayrıca bir uyarı sesi ya da bildirim gelmez.",
+            "İptal etmezsen arkadaş listendeki herkese, acil bir durumda olabileceğini söyleyen ve adını içeren bir bildirim gönderilir. Bu bildirimde konumun yer almaz. Bunun için internet bağlantısı gerekir ve bildirimin arkadaşlarına ulaşacağı garanti edilmez. Uygulama 112’yi aramaz.",
+            "Adın, uyarının zamanı, nasıl başlatıldığı ve arkadaşlarına iletilme durumu sunucumuzda tutulur ve yaklaşık 30 gün sonra silinir. Arkadaşlarının uygulamasında görünen, adını içeren bildirim bundan ayrı saklanır ve bu süreyle silinmez. Kaza algılamayı “Sürüş ayarları” içindeki “Güvenlik” bölümünden kapatabilirsin.",
+          ].join("\n\n"),
+        },
+        {
+          title: "Mikrofon ve sesli sohbet",
+          body: [
+            "Mikrofon yalnızca sürüş grubundaki sesli sohbet (telsiz) için kullanılır. Bu bir Pro özelliğidir. Telsiz düğmesine dokunduğunda mikrofon açılır ve yeniden dokunana, gruptan ayrılana ya da grup kapanana kadar, uygulama ekranda değilken de açık kalır. Telefon görüşmesi gibi kesintilerde ve bağlantı koptuğunda kapanır; kesinti bittiğinde sen dokunmadan yeniden açılabilir.",
+            "Konuşup konuşmadığın telefonunda algılanır. Yalnızca konuşma algılandığında sesin, hemen öncesi ve sonrasıyla birlikte, sunucumuz (Supabase altyapısı) üzerinden grubun o an sesli sohbete bağlı üyelerine canlı iletilir. Bu ses uçtan uca şifreli değildir. Uygulama sesi telefonunda ya da sunucumuzda kaydetmez.",
+            "Mikrofon iznini iOS Ayarları’ndan istediğin zaman kapatabilirsin.",
           ].join("\n\n"),
         },
         {

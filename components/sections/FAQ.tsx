@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "Konum paylaşımım nasıl çalışır?",
-    a: "Konum paylaşımı yalnızca aktif sürüş grubu içinde ve sürüş sırasında kullanılacak şekilde tasarlanıyor. Herkese açık veya sürekli takip amaçlı bir konum paylaşımı hedeflenmiyor.",
+    a: "Canlı konumun herkese açık değildir. Aktif bir grup sürüşünde o gruptaki üyelere gösterilir; grubu kuran kişi sürüşü bitirince ya da sen gruptan ayrılınca bu paylaşım durur. “Konumu Paylaş” ayarını açarsan arkadaşların da canlı konumunu görür. İstersen yolculuklarını bir arkadaşınla ya da bir bağlantıyla canlı paylaşabilirsin. Ayrıntılar Gizlilik Politikası sayfasındadır.",
   },
   {
     q: "Yakıt hesaplayıcı Drive Party'nin parçası mı?",

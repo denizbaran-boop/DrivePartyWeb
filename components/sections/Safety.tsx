@@ -7,8 +7,8 @@ import GlassCard from "@/components/ui/GlassCard";
 const SAFETY_ITEMS = [
   {
     icon: Shield,
-    title: "Sadece Parti Üyeleri Görür",
-    desc: "Konumun yalnızca aktif olduğun partinin üyeleriyle paylaşılır. Herkese açık değil, hiçbir zaman.",
+    title: "Herkese Açık Değil",
+    desc: "Grup sürüşünde canlı konumunu o partinin üyeleri görür. Arkadaşların ise sen paylaşımı açarsan görür.",
     color: "text-brand-400",
     bg: "bg-brand-500/10",
     border: "border-brand-500/20",
@@ -16,7 +16,7 @@ const SAFETY_ITEMS = [
   {
     icon: Eye,
     title: "Kontrollü Görünürlük",
-    desc: "Görünür olmak istemediğinde konumunu gizleyebilirsin. Parti içinde bile.",
+    desc: "Arkadaşlarınla konum paylaşımını istediğin an kapatabilirsin. Aktif grup sürüşünde ise partinin üyelerine görünür kalırsın.",
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
@@ -24,7 +24,7 @@ const SAFETY_ITEMS = [
   {
     icon: LogOut,
     title: "İstediğin Zaman Ayrıl",
-    desc: "Partiyi terk ettiğin anda konum paylaşımı durur. Temiz çıkış, net sınırlar.",
+    desc: "Partiden ayrıldığında üyelerle canlı konum paylaşımın durur. Arkadaşlarınla paylaşım ayrı bir ayardır.",
     color: "text-blue-400",
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
@@ -32,15 +32,15 @@ const SAFETY_ITEMS = [
   {
     icon: Lock,
     title: "Davetle Katılım",
-    desc: "Davet linki veya kod olmadan kimse gruba katılamaz. Katılım kontrolü sende kalır.",
+    desc: "Gruba davetle, kodla ya da grubu kuran kişinin onayıyla katılınır.",
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
   },
   {
     icon: MapPin,
-    title: "Yolculuk Sonrası Paylaşım Biter",
-    desc: "Sürüş tamamlandığında konum geçmişi temizlenir. Sürekli takip yok.",
+    title: "Grup Sürüşü Bitince Paylaşım Biter",
+    desc: "Partiyi kuran kişi sürüşü bitirince üyelerle canlı konum paylaşımın durur. Kaydedilen yolculukların hesabında saklanır, sen paylaşmadıkça başkalarına görünmez.",
     color: "text-rose-400",
     bg: "bg-rose-500/10",
     border: "border-rose-500/20",
@@ -48,7 +48,7 @@ const SAFETY_ITEMS = [
   {
     icon: UserCheck,
     title: "Şeffaf Katılım",
-    desc: "Kim partide? Kim haritada görünüyor? Her şey açık ve onay gerektiriyor.",
+    desc: "Kim partide? Kim haritada görünüyor? Uygulamada görürsün.",
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
@@ -76,14 +76,14 @@ export default function Safety() {
               <span className="text-gradient">senin kontrolünde.</span>
             </h2>
             <p className="text-lg text-white/45 leading-relaxed mb-8 max-w-lg">
-              Drive Party, mahremiyet odaklı konum paylaşımı için tasarlanıyor. Konum paylaşımı sadece
-              aktif sürüş süresince ve yalnızca ilgili grup üyeleriyle gerçekleşir.
-              Sürüş biter, paylaşım biter.
+              Drive Party, mahremiyet odaklı konum paylaşımı için tasarlanıyor. Grup sürüşünde
+              canlı konumun o gruptaki üyelere görünür; sürüş bitirilince bu paylaşım da biter.
+              Arkadaşlarınla canlı konum paylaşımı ise sen açana kadar kapalıdır.
             </p>
             <div className="flex flex-wrap gap-3">
               {[
                 "Privacy-focused location sharing",
-                "Aktif sürüşte paylaşım",
+                "Arkadaşlarla paylaşım isteğe bağlı",
                 "KVKK ilkeleri gözetilerek tasarlanıyor",
               ].map((badge) => (
                 <span
