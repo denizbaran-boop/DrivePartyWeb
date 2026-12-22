@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function LiveSharePage({ params }: { params: { token: string } }) {
-  const token = TOKEN.test(params.token) ? params.token : null;
-  return <OpenInApp token={token} />;
+export default async function LiveSharePage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  return <OpenInApp token={TOKEN.test(token) ? token : null} />;
 }
