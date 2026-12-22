@@ -9,7 +9,7 @@ export default function TermsOfUsePage() {
   return (
     <LegalPage
       title="Kullanım Koşulları"
-      updatedAt="27 Nisan 2026"
+      updatedAt="22 Aralık 2026"
       intro="Drive Party web sitesini, bekleme listesini ve gelecekte yayınlanacak uygulama deneyimini kullanırken geçerli olacak temel koşullar."
       sections={[
         {
@@ -22,7 +22,7 @@ export default function TermsOfUsePage() {
         },
         {
           title: "Grup ve konum özellikleri",
-          body: "Canlı konum, davet bağlantısı ve grup koordinasyonu özellikleri yalnızca aktif sürüş bağlamında kullanılmalıdır. Başkalarını izinsiz takip etmek, taciz etmek veya güvenliğini riske atmak yasaktır.",
+          body: "Canlı konum, davet bağlantısı ve grup koordinasyonu özellikleri sürüşlerini ve yolculuklarını başkalarıyla paylaşman içindir. Canlı konumun aktif bir grup sürüşünde gruptaki üyelere, sen açarsan grup sürüşü dışında da başkalarına gösterilir. Kimin neyi gördüğü Gizlilik Politikası’nda anlatılır. Başkalarını izinsiz takip etmek, taciz etmek veya güvenliğini riske atmak yasaktır.",
         },
         {
           title: "Harici yakıt hesaplayıcı",

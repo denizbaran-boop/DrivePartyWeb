@@ -56,7 +56,7 @@ const FEATURES = [
   {
     icon: Shield,
     title: "Gizlilik Önce",
-    desc: "Konumun yalnızca parti üyeleriyle paylaşılır. Sürüş bitince paylaşım durur.",
+    desc: "Grup sürüşünde canlı konumunu parti üyeleri görür, sürüş bitirilince bu paylaşım durur. Arkadaşlarınla paylaşım isteğe bağlıdır.",
     color: "text-rose-400",
     bg: "bg-rose-500/10",
     border: "border-rose-500/20",
