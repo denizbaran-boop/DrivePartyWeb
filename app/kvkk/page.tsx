@@ -9,7 +9,7 @@ export default function KvkkPage() {
   return (
     <LegalPage
       title="KVKK Aydınlatma Metni"
-      updatedAt="22 Aralık 2026"
+      updatedAt="26 Aralık 2026"
       intro="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında Drive Party için hazırlanan ön bilgilendirme metni."
       sections={[
         {
@@ -18,7 +18,7 @@ export default function KvkkPage() {
         },
         {
           title: "İşlenen kişisel veriler",
-          body: "Lansman öncesinde bekleme listesi e-posta adresi işlenir. Uygulama yayına alındığında hesap bilgileri, sürüş grubu bilgileri, davet verileri, mesajların, Yol Akışı gönderilerin, yol bildirimlerin, konum verileri, kaydedilen yolculuklar, araç ve yakıt bilgileri, acil durum uyarısı kayıtları ve grup sesli sohbetinde iletilen ses işlenebilir. Konum verileri yalnızca aktif grup sürüşünde değil, kullandığın özelliğe göre grup sürüşü dışında ve uygulama ekranda değilken de işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler Gizlilik Politikası’nda anlatılır.",
+          body: "Lansman öncesinde bekleme listesi e-posta adresi işlenir. Uygulama yayına alındığında hesap bilgileri, profil bilgilerin (fotoğrafın ve şehrin gibi), çevrimiçi durumun ve en son etkin olduğun zaman, sürüş grubu bilgileri, davet verileri, mesajların, Yol Akışı gönderilerin, yol bildirimlerin, konum verileri, kaydedilen yolculuklar, araç ve yakıt bilgileri, acil durum uyarısı kayıtları, uygulama hata raporları ve grup sesli sohbetinde iletilen ses işlenebilir. Konum verileri yalnızca aktif grup sürüşünde değil, kullandığın özelliğe göre grup sürüşü dışında ve uygulama ekranda değilken de işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler Gizlilik Politikası’nda anlatılır.",
         },
         {
           title: "İşleme amaçları",

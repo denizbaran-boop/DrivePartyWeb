@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Gizlilik Politikası"
-      updatedAt="23 Aralık 2026"
+      updatedAt="26 Aralık 2026"
       intro="Bu politika, Drive Party web sitesi ve yakında yayınlanacak sosyal sürüş uygulaması kapsamında kişisel verilerin nasıl ele alınacağını özetler."
       sections={[
         {
@@ -17,14 +17,21 @@ export default function PrivacyPolicyPage() {
           body: "Bekleme listesine katıldığında e-posta adresini toplarız. Uygulama yayına alındığında hesap bilgileri, davet bağlantıları, sürüş grubu tercihleri, konum verileri ve kaydedilen yolculuklar işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler aşağıda anlatılır.",
         },
         {
+          title: "Profilin",
+          body: [
+            "Adını, kullanıcı adını, profil fotoğrafını, profiline yazdığın şehri ve Pro üyesi olup olmadığını oturum açmış bütün Drive Party kullanıcıları görebilir; adınla, kullanıcı adınla ya da yazdığın şehirle aranabilirsin. Profil fotoğrafını, bağlantısını bilen herkes açabilir. E-posta adresin diğer kullanıcılara gösterilmez ve onunla aranamazsın.",
+            "Uygulamada çevrimiçi olup olmadığın ve en son ne zaman etkin olduğun sunucumuzda (Supabase altyapısı) saklanır ve diğer kullanıcılara gösterilebilir. Bunun için ayrı bir ayar yoktur; “Konumu Paylaş” kapalıyken de geçerlidir. Son etkin olduğun zaman, çıkış yaptığında silinmez, hesabını silene kadar kalır.",
+          ].join("\n\n"),
+        },
+        {
           title: "Konum paylaşımı",
           body: [
             "Canlı konumun herkese açık değildir. Kimin görebileceği kullandığın özelliğe bağlıdır. Paylaşılan konumlar sunucumuzda (Supabase altyapısı) tutulur.",
-            "Sürüş grupları: Aktif bir grup sürüşü boyunca konumun, hızın ve yönün, telefonun kilitliyken de, o gruptaki üyelere canlı gösterilir. Bu, sürüş başlatıldığında kendiliğinden başlar ve “Konumu Paylaş” anahtarından bağımsızdır. Grubu kuran kişi sürüşü bitirdiğinde ya da sen gruptan ayrıldığında üyeler konumunu bu yolla artık göremez. Varış noktasına ulaşman bu paylaşımı kendiliğinden durdurmaz. Üyelerin telefonları, rotayı ve varış süresini hesaplamak için birbirinin konumunu Apple Haritalar servisine gönderir.",
+            "Sürüş grupları: Aktif bir grup sürüşü boyunca konumun, hızın ve yönün, telefonun kilitliyken de, o gruptaki üyelere canlı gösterilir. Bu, sürüş başlatıldığında kendiliğinden başlar ve “Konumu Paylaş” anahtarından bağımsızdır. Sürüşü yalnızca grupta “Kurucu” olarak görünen kişi bitirebilir. Kurucu gruptan ayrılırsa bu rol, grupta en uzun süredir bulunan üyeye geçer ve sürüş devam eder; kurucu hesabını silerse grup ve sürüş sona erer. Kurucu sürüşü ya da grubu sonlandırdığında, sen gruptan ayrıldığında ya da gruptan çıkarıldığında üyeler konumunu bu yolla artık göremez. Sürüşü kimse bitirmezse paylaşım sürer. Varış noktasına ulaşman bu paylaşımı kendiliğinden durdurmaz. Üyelerin telefonları, rotayı ve varış süresini hesaplamak için birbirinin konumunu Apple Haritalar servisine gönderir. Gruba bir üyenin davetiyle ya da kurucunun onayıyla girilir; her üye kendi arkadaşlarını davet edebilir. Sonradan katılanlar da süren sürüşte konumunu görür. Grubun adını ve kurucunun adını uygulamayı kullanan herkes aramada görebilir. Arkadaşların ayrıca bir grupta olduğunu, gruptaki kişi sayısını ve grubun yolda olup olmadığını ana sayfalarında görebilir.",
             "Arkadaşlar: Gizlilik ayarlarındaki “Konumu Paylaş” anahtarını açarsan konumun, hızın ve yönün, uygulama telefonunun ekranında açıkken arkadaşlarına gösterilir. Uygulama ekranda değilken ya da telefonun kilitliyken yeni konum gönderilmez. Aktif bir grup sürüşünde bu anahtar açık olsa da canlı konumunu arkadaşların değil, o gruptakiler görür. “Sürüşte Paylaş” ayrı bir anahtardır ve sen açana kadar kapalıdır. Bunu da açarsan arkadaşların, kaydedilen yolculuklarda ve CarPlay’de navigasyon sürerken, uygulama telefonunun ekranında değilken ve telefonun kilitliyken de arabanı görür. “Konumu Sadece Haritada Kullan” ayarı arkadaşlarınla canlı paylaşımı uygulama ekrandayken Harita sekmesinin seçili olduğu zamanla sınırlar ve bu ayar açıkken “Sürüşte Paylaş” çalışmaz. Bu ayar canlı yolculuk paylaşımını durdurmaz, aktif bir grup sürüşünde konumunu gruptan tam olarak gizlemez, daha önce paylaşılan son konumunu ve park yerini de silmez.",
-            "Saklama: Bu paylaşımlar için sunucuda yalnızca son konumun tutulur. Arkadaşların, uygulamayı kapattıktan sonra da silinene kadar bu son konumu görebilir. Yeni konum gönderilmezse son konumun yaklaşık 24 saat sonra silinir. “Konumu Paylaş” anahtarını kapattığında arkadaşlarına gösterilen konum silinir. O sırada internet yoksa uygulama birkaç dakika boyunca yeniden dener, yine olmazsa internet varken bir sonraki açılışında siler. Bağlantı gelmeden çıkış yaparsan bu, aynı hesapla bu telefonda yeniden giriş yaptığında yapılır; son konumun yaklaşık 24 saat sonra her durumda silinir.",
+            "Saklama: Bu paylaşımlar için sunucuda yalnızca son konumun tutulur. Arkadaşların, uygulamayı kapattıktan sonra da silinene kadar bu son konumu görebilir. Süren bir grup sürüşünde gruptakiler de son konumunu görebilir; “Konumu Paylaş”ı kapatman ya da çıkış yapman onu gruptan gizlemez, çıkış yapmak seni gruptan da çıkarmaz. Yeni konum gönderilmezse son konumun yaklaşık 24 saat sonra silinir. “Konumu Paylaş” anahtarını kapattığında arkadaşlarına gösterilen konum silinir. O sırada internet yoksa uygulama birkaç dakika boyunca yeniden dener, yine olmazsa internet varken bir sonraki açılışında siler. Bağlantı gelmeden çıkış yaparsan bu, aynı hesapla bu telefonda yeniden giriş yaptığında yapılır; son konumun yaklaşık 24 saat sonra her durumda silinir.",
             "Park edilen araç: Park yerini haritada elle de işaretlesen, yolculuk sonunda otomatik olarak da işaretlense, bu yer yalnızca “Konumu Paylaş” açıkken paylaşılır. O zaman arkadaşların ve aktif sürüş grubundaki üyeler bu yeri görebilir. Bu, telefonun kilitliyken biten yolculuklarda, “Sürüşte Paylaş” kapalı ya da “Konumu Sadece Haritada Kullan” açık olsa da olur. “Konumu Paylaş”ı kapattığında paylaşılan park yeri sunucudan silinir, araç yalnızca kendi haritanda işaretli kalır; ayarı yeniden açman o yeri kendiliğinden paylaşmaz. Paylaşılan park yeri, işareti kaldırdığında ya da uygulama aracın oradan ayrıldığını algıladığında da sunucudan silinir. Ayrılış algılanmazsa sen işareti kaldırana kadar kalır. Silme sırasında internet yoksa park yeri görünmeye devam edebilir ve en geç internet varken uygulamayı bir sonraki açışında silinir. Çıkış yaptığında paylaşılan park yeri silinmez; aynı hesapla yeniden giriş yaptığında haritanda yeniden görünür ve işareti oradan kaldırabilirsin. İşareti internet yokken kaldırıp bağlantı gelmeden çıkış yaparsan, park yerin sunucudan ancak aynı hesapla bu telefonda yeniden giriş yaptığında silinir.",
-            "Yol bildirimleri: Haritadan ya da CarPlay’den kaza, radar gibi bir yol bildirimi gönderirsen bildirimin türü ve yeri, süresi dolana kadar diğer Drive Party kullanıcılarına gösterilir.",
+            "Yol bildirimleri: Haritadan ya da CarPlay’den kaza, radar gibi bir yol bildirimi gönderirsen bildirimin türü ve yeri, süresi dolana kadar diğer Drive Party kullanıcılarına gösterilir. Bildirimi kimin gönderdiğini onlara göstermeyiz.",
           ].join("\n\n"),
         },
         {
@@ -103,6 +110,14 @@ export default function PrivacyPolicyPage() {
             "OpenStreetMap ve MET Norway sunucularına giden isteklere adını, hesabını ya da cihaz kimliğini eklemeyiz. Her internet isteğinde olduğu gibi bu sunucular IP adresini görebilir. Bu sunucuları Drive Party işletmez ve verileri ne kadar sakladıklarını belirlemez.",
             "iOS Ayarları’ndan Drive Party için konum iznini istediğin zaman kapatabilirsin. “Tam Konum” seçeneğini kapatırsan uygulama yalnızca yaklaşık konumunu alır. Konum izni kapalıyken de haritada baktığın yerin hava durumu istenebilir.",
           ].join("\n\n"),
+        },
+        {
+          title: "Hesabını silme",
+          body: "Hesabını uygulamadaki “Hesap” bölümünden silebilirsin. Bunu yaptığında profilin, araçların ve fotoğrafların, yolculukların, mesajların, arkadaşlıkların, gönderilerin ve bildirim adreslerin sunucumuzdan silinir. Daha önce başkalarına gönderilmiş, adını içeren bildirimlerin kaydı (örneğin acil durum uyarısı ya da grup daveti) bununla silinmez. Pro aboneliğin bununla iptal olmaz; aboneliği App Store’dan iptal edersin.",
+        },
+        {
+          title: "Uygulama hata raporları",
+          body: "Uygulama çöktüğünde, donduğunda ya da telefonu aşırı zorladığında Apple’ın telefonunda oluşturduğu teknik rapor, o sırada açık olan hesaba bağlı olarak sunucumuza (Supabase altyapısı) gönderilir. Raporda hatanın türü, uygulamanın ve iOS’un sürümü, telefonunun modeli ve bölge ayarı (ülke) gibi teknik bilgiler ile hatanın uygulamanın neresinde olduğu yer alır; uygulama rapora konumunu ya da mesajlarını eklemez. Bunun için uygulamada ayrı bir ayar yoktur. Raporlar o hesap silinene kadar saklanır.",
         },
         {
           title: "Bekleme listesi e-postaları",
