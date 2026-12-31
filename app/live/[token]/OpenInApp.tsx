@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const LIVE = "#fa3b45";
 
 // No automatic jump to the app: Safari shows an error when it is not
@@ -48,10 +46,7 @@ export default function OpenInApp({ token }: { token: string | null }) {
         )}
 
         <p className="text-[13px] leading-relaxed text-white/45">
-          {token ? "Açılmıyorsa Drive Party henüz telefonunda yüklü değil. Yakında App Store'da. " : "Drive Party yakında App Store'da. "}
-          <Link href="/#waitlist" className="font-semibold text-white/80 underline-offset-4 hover:underline">
-            Haber al
-          </Link>
+          {token ? "Açılmıyorsa Drive Party henüz telefonunda yüklü değil. Yakında App Store'da." : "Drive Party yakında App Store'da."}
         </p>
       </div>
     </main>
