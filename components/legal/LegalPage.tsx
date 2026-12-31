@@ -49,8 +49,8 @@ export default function LegalPage({ title, updatedAt, intro, sections }: LegalPa
           <div className="mt-10 rounded-2xl border border-white/8 bg-black/20 p-5">
             <p className="text-sm text-white/45 leading-relaxed">
               Sorular için bize{" "}
-              <a href="mailto:contact@driveparty.online" className="text-brand-300 hover:text-brand-200">
-                contact@driveparty.online
+              <a href="mailto:contact@dblabs.site" className="text-brand-300 hover:text-brand-200">
+                contact@dblabs.site
               </a>{" "}
               adresinden ulaşabilirsin.
             </p>
