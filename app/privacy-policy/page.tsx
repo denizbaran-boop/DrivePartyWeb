@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Gizlilik Politikası"
-      updatedAt="31 Aralık 2026"
+      updatedAt="1 Ocak 2027"
       intro="Bu politika, Drive Party web sitesi ve yakında yayınlanacak sosyal sürüş uygulaması kapsamında kişisel verilerin nasıl ele alınacağını özetler."
       sections={[
         {

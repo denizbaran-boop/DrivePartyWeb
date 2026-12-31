@@ -9,7 +9,7 @@ export default function KvkkPage() {
   return (
     <LegalPage
       title="KVKK Aydınlatma Metni"
-      updatedAt="31 Aralık 2026"
+      updatedAt="1 Ocak 2027"
       intro="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında Drive Party için hazırlanan ön bilgilendirme metni."
       sections={[
         {
