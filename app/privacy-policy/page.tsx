@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
       sections={[
         {
           title: "Toplanan bilgiler",
-          body: "Bekleme listesine katıldığında e-posta adresini toplarız. Uygulama yayına alındığında hesap bilgileri, davet bağlantıları, sürüş grubu tercihleri, konum verileri, kaydedilen yolculuklar, araç ve yakıt bilgilerin, mesajların ve Yol Akışı gönderilerin işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler aşağıda anlatılır.",
+          body: "Uygulama yayına alındığında hesap bilgileri, davet bağlantıları, sürüş grubu tercihleri, konum verileri, kaydedilen yolculuklar, araç ve yakıt bilgilerin, mesajların ve Yol Akışı gönderilerin işlenebilir. Konumunu, hareket sensörünü ve mikrofonu kullanan başlıca özellikler aşağıda anlatılır.",
         },
         {
           title: "Profilin",
@@ -139,10 +139,6 @@ export default function PrivacyPolicyPage() {
         {
           title: "Uygulama hata raporları",
           body: "Uygulama çöktüğünde, donduğunda, çok yavaş açıldığında ya da telefonu aşırı zorladığında, Apple’ın senin telefonunda oluşturduğu teknik rapor hesabına bağlı olarak sunucumuza (Supabase altyapısı) gönderilir. Raporda hatanın türü, uygulamanın ve iOS’un sürümü, telefonunun modeli ve bölge ayarı (ülke) gibi teknik bilgiler ile hatanın uygulamanın neresinde olduğu yer alır; uygulama rapora konumunu ya da mesajlarını eklemez. Bunun için uygulamada ayrı bir ayar yoktur. Çıkış yaptığında henüz gönderilmemiş raporlar telefonundan silinir. Gönderilen raporlar hesabını silene kadar saklanır.",
-        },
-        {
-          title: "Bekleme listesi e-postaları",
-          body: "E-posta adresin lansman duyuruları, private beta davetleri ve önemli ürün güncellemeleri için kullanılır. Her e-postada abonelikten çıkma imkanı sunulması planlanır.",
         },
         {
           title: "Analitik ve çerezler",

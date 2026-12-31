@@ -9,7 +9,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       title="Çerez Politikası"
-      updatedAt="27 Nisan 2026"
+      updatedAt="1 Ocak 2027"
       intro="Bu sayfa, Drive Party web sitesinde kullanılabilecek çerez ve benzer teknolojilere ilişkin kısa bilgilendirme sunar."
       sections={[
         {
@@ -19,10 +19,6 @@ export default function CookiePolicyPage() {
         {
           title: "Analitik çerezleri",
           body: "Site performansını, ziyaretçi davranışlarını ve kampanya etkisini anlamak için gizlilik odaklı analitik araçları kullanılabilir. Zorunlu olmayan analitiklerde ilgili tercih ve yasal gereklilikler gözetilir.",
-        },
-        {
-          title: "Bekleme listesi",
-          body: "Bekleme listesi formu e-posta gönderimini sağlar. Tarayıcıda e-posta adresinin kısa süreli yerel kayıtla hatırlanması yalnızca kullanıcı deneyimini iyileştirmek içindir.",
         },
         {
           title: "Harici bağlantılar",

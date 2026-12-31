@@ -9,12 +9,12 @@ export default function TermsOfUsePage() {
   return (
     <LegalPage
       title="Kullanım Koşulları"
-      updatedAt="22 Aralık 2026"
-      intro="Drive Party web sitesini, bekleme listesini ve gelecekte yayınlanacak uygulama deneyimini kullanırken geçerli olacak temel koşullar."
+      updatedAt="1 Ocak 2027"
+      intro="Drive Party web sitesini ve gelecekte yayınlanacak uygulama deneyimini kullanırken geçerli olacak temel koşullar."
       sections={[
         {
           title: "Hizmetin durumu",
-          body: "Drive Party şu anda lansman öncesi aşamadadır. App Store ve Google Play bağlantıları yayınlanana kadar Coming Soon olarak gösterilir; bekleme listesi erken erişim ve lansman bilgilendirmesi içindir.",
+          body: "Drive Party şu anda lansman öncesi aşamadadır. App Store ve Google Play bağlantıları yayınlanana kadar Coming Soon olarak gösterilir.",
         },
         {
           title: "Güvenli kullanım",

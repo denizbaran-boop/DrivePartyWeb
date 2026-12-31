@@ -7,7 +7,6 @@ const LINKS = {
   product: [
     { label: "Özellikler", href: "#features" },
     { label: "Nasıl Çalışır", href: "#how-it-works" },
-    { label: "Bekleme Listesi", href: "#waitlist" },
     { label: "Güvenlik", href: "#safety" },
     { label: "SSS", href: "#faq" },
   ],

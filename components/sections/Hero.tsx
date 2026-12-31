@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bell, MapPin, Users, Route, Zap } from "lucide-react";
+import { ArrowDown, MapPin, Users, Route, Zap } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
 
@@ -55,8 +55,8 @@ const PILLARS = [
 ];
 
 export default function Hero() {
-  const scrollToWaitlist = () => {
-    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToFeatures = () => {
+    document.getElementById("features")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -125,9 +125,9 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-10"
             >
-              <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={scrollToWaitlist}>
-                <Bell className="w-5 h-5" />
-                Join the Waitlist
+              <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={scrollToFeatures}>
+                Özellikleri Gör
+                <ArrowDown className="w-5 h-5" />
               </Button>
               <FuelCalculatorCTA size="lg" label="Open Fuel Calculator" className="w-full sm:w-auto" />
             </motion.div>

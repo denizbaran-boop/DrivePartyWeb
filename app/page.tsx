@@ -11,7 +11,6 @@ import AppPreview from "@/components/sections/AppPreview";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import OtherProjects from "@/components/sections/OtherProjects";
-import Waitlist from "@/components/sections/Waitlist";
 
 export default function Home() {
   return (
@@ -26,7 +25,6 @@ export default function Home() {
         <Safety />
         <UseCases />
         <AppPreview />
-        <Waitlist />
         <FAQ />
         <OtherProjects />
         <FinalCTA />

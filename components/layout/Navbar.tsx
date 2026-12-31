@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, MapPin, Calculator, ExternalLink, Bell } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { Menu, X, ChevronDown, MapPin, Calculator, ExternalLink } from "lucide-react";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
 
 const NAV_LINKS = [
@@ -24,6 +23,15 @@ export default function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The former waitlist form kept the visitor's email address in this browser.
+  useEffect(() => {
+    try {
+      localStorage.removeItem("drive-party-waitlist-email");
+    } catch {
+      // Storage is blocked, so nothing was kept there either.
+    }
   }, []);
 
   // Close calc panel on outside click
@@ -57,11 +65,6 @@ export default function Navbar() {
       document.removeEventListener("mousedown", onPointerDown);
     };
   }, [mobileOpen]);
-
-  const scrollToWaitlist = () => {
-    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setMobileOpen(false);
-  };
 
   return (
     <header
@@ -143,10 +146,6 @@ export default function Navbar() {
         {/* CTAs */}
         <div className="hidden lg:flex items-center gap-2 ml-4 xl:ml-2">
           <FuelCalculatorCTA size="sm" label="Yakıt Hesapla" />
-          <Button variant="primary" size="sm" onClick={scrollToWaitlist}>
-            <Bell className="w-4 h-4" />
-            Join Waitlist
-          </Button>
         </div>
 
         {/* Mobile hamburger */}
@@ -184,13 +183,6 @@ export default function Navbar() {
                     {link.label}
                   </a>
                 ))}
-                <a
-                  href="#waitlist"
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/8 transition-all"
-                >
-                  Bekleme Listesi
-                </a>
               </nav>
               <div className="border-t border-white/8 pt-4 rounded-2xl bg-white/4 border border-white/10 p-4">
                 <p className="text-xs font-bold text-white/40 uppercase tracking-wider mb-2">
@@ -200,12 +192,6 @@ export default function Navbar() {
                   Yakıt hesaplama aracı yeni sekmede açılır.
                 </p>
                 <FuelCalculatorCTA className="w-full" />
-              </div>
-              <div className="flex flex-col gap-2 pt-2">
-                <Button variant="primary" className="w-full" onClick={scrollToWaitlist}>
-                  <Bell className="w-4 h-4" />
-                  Join the Waitlist
-                </Button>
               </div>
             </div>
           </motion.div>

@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bell, Smartphone } from "lucide-react";
+import { ArrowUp, Smartphone } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FuelCalculatorCTA from "@/components/ui/FuelCalculatorCTA";
 
 export default function FinalCTA() {
-  const scrollToWaitlist = () => {
-    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToFeatures = () => {
+    document.getElementById("features")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -52,8 +52,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg text-white/45 mb-12 max-w-xl mx-auto leading-relaxed"
         >
-          Drive Party geliyor. İlk bilenler arasında ol — erken erişim listesine katıl
-          ve lansman anında haberdar ol.
+          Drive Party geliyor. O zamana kadar özelliklerine göz atabilirsin.
         </motion.p>
 
         <motion.div
@@ -63,9 +62,9 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-wrap gap-4 justify-center"
         >
-          <Button variant="primary" size="lg" className="min-w-[200px]" onClick={scrollToWaitlist}>
-            <Bell className="w-5 h-5" />
-            Join the Waitlist
+          <Button variant="primary" size="lg" className="min-w-[200px]" onClick={scrollToFeatures}>
+            Özellikleri Gör
+            <ArrowUp className="w-5 h-5" />
           </Button>
           <FuelCalculatorCTA size="lg" label="Open Fuel Calculator" className="min-w-[200px]" />
         </motion.div>

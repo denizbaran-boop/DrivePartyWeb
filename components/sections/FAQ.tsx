@@ -11,11 +11,7 @@ const FAQS = [
   },
   {
     q: "Uygulama ne zaman yayınlanacak?",
-    a: "Drive Party iOS ve Android için geliştirme aşamasında. Bekleme listesine katıldığında lansman duyurusunu ve uygun olduğunda private beta davetlerini e-posta ile alırsın.",
-  },
-  {
-    q: "Bekleme listesine katılmak ücretli mi?",
-    a: "Hayır. Bekleme listesine katılmak ücretsizdir. E-posta adresini yalnızca lansman, beta ve önemli ürün güncellemeleri için kullanırız; istediğin zaman abonelikten çıkabilirsin.",
+    a: "Drive Party iOS ve Android için geliştirme aşamasında. Yayınlandığında mağaza bağlantıları bu sayfada açılacak.",
   },
   {
     q: "Konum paylaşımım nasıl çalışır?",
@@ -31,7 +27,7 @@ const FAQS = [
   },
   {
     q: "App Store ve Google Play linkleri neden kapalı?",
-    a: "Uygulama henüz yayınlanmadığı için mağaza butonları Coming Soon olarak gösteriliyor. Yayınlandığında bekleme listesindeki kullanıcılara doğrudan haber verilecek.",
+    a: "Uygulama henüz yayınlanmadığı için mağaza butonları Coming Soon olarak gösteriliyor. Yayınlandığında bağlantılar burada açılacak.",
   },
 ];
 
