@@ -66,10 +66,10 @@ export default function Footer() {
               yola çık, güzergahı koordine et, haritada birlikte ilerle. Çok yakında.
             </p>
             <a
-              href="mailto:contact@driveparty.online"
+              href="mailto:contact@dblabs.site"
               className="text-sm text-white/40 hover:text-white/70 transition-colors"
             >
-              contact@driveparty.online
+              contact@dblabs.site
             </a>
           </div>
 
