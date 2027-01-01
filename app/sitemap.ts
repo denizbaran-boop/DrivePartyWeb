@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "/privacy-policy",
+    "/en/privacy-policy",
     "/terms-of-use",
     "/en/terms-of-use",
     "/cookie-policy",

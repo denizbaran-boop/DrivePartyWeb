@@ -37,7 +37,7 @@ export default function TermsOfUsePageEnglish() {
         },
         {
           title: "Group and location features",
-          body: "Live location, group invitations, group codes and live trip links are there so that you can share your drives and trips with others. Your live location is shown to the members of the group during an active group drive and, if you turn it on, to your friends and to the people you share a trip live with. The [Privacy Policy](/privacy-policy) (in Turkish) describes who sees what. Following others without their permission, harassing them or putting their safety at risk is not allowed.",
+          body: "Live location, group invitations, group codes and live trip links are there so that you can share your drives and trips with others. Your live location is shown to the members of the group during an active group drive and, if you turn it on, to your friends and to the people you share a trip live with. The [Privacy Policy](/en/privacy-policy) describes who sees what. Following others without their permission, harassing them or putting their safety at risk is not allowed.",
         },
         {
           title: "Posts and messages",
@@ -61,7 +61,7 @@ export default function TermsOfUsePageEnglish() {
         },
         {
           title: "Deleting your account",
-          body: "You can delete your account at any time in the app with “Delete Account” at the bottom of “Account”, which opens from the profile button at the top of Home. The [Privacy Policy](/privacy-policy) (in Turkish) describes what is deleted.",
+          body: "You can delete your account at any time in the app with “Delete Account” at the bottom of “Account”, which opens from the profile button at the top of Home. The [Privacy Policy](/en/privacy-policy) describes what is deleted.",
         },
         {
           title: "External fuel calculator",
