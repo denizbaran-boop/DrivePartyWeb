@@ -11,11 +11,33 @@ type LegalPageProps = {
   updatedAt: string;
   intro: string;
   sections: LegalSection[];
+  lang?: "tr" | "en";
+  /** The same page in the other language. */
+  translation?: { label: string; href: string };
 };
 
-export default function LegalPage({ title, updatedAt, intro, sections }: LegalPageProps) {
+const contactAddress = (
+  <a href="mailto:contact@dblabs.site" className="text-brand-300 hover:text-brand-200">
+    contact@dblabs.site
+  </a>
+);
+
+/** Turns `[text](address)` into links; everything else stays plain text. */
+function withLinks(body: string) {
+  return body.split(/(\[[^\]]+\]\([^)\s]+\))/).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (!link) return part;
+    return (
+      <Link key={index} href={link[2]} className="text-brand-300 underline hover:text-brand-200">
+        {link[1]}
+      </Link>
+    );
+  });
+}
+
+export default function LegalPage({ title, updatedAt, intro, sections, lang = "tr", translation }: LegalPageProps) {
   return (
-    <main className="min-h-screen bg-[#080810] text-white">
+    <main lang={lang} className="min-h-screen bg-[#080810] text-white">
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-brand-600/12 blur-3xl" />
       </div>
@@ -31,7 +53,17 @@ export default function LegalPage({ title, updatedAt, intro, sections }: LegalPa
         </Link>
 
         <article className="rounded-3xl border border-white/10 bg-white/4 backdrop-blur-sm p-6 sm:p-10">
-          <p className="text-sm font-semibold text-brand-300 mb-3">Son güncelleme: {updatedAt}</p>
+          <p className="text-sm font-semibold text-brand-300 mb-3">
+            {lang === "en" ? "Last updated" : "Son güncelleme"}: {updatedAt}
+            {translation && (
+              <>
+                {" · "}
+                <Link href={translation.href} className="underline hover:text-brand-200">
+                  {translation.label}
+                </Link>
+              </>
+            )}
+          </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">{title}</h1>
           <p className="text-base sm:text-lg text-white/50 leading-relaxed mb-10">{intro}</p>
 
@@ -39,8 +71,8 @@ export default function LegalPage({ title, updatedAt, intro, sections }: LegalPa
             {sections.map((section) => (
               <section key={section.title}>
                 <h2 className="text-xl font-bold text-white mb-3">{section.title}</h2>
-                <p className="text-sm sm:text-base text-white/50 leading-relaxed whitespace-pre-line">
-                  {section.body}
+                <p className="text-sm sm:text-base text-white/50 leading-relaxed whitespace-pre-line break-words">
+                  {withLinks(section.body)}
                 </p>
               </section>
             ))}
@@ -48,11 +80,11 @@ export default function LegalPage({ title, updatedAt, intro, sections }: LegalPa
 
           <div className="mt-10 rounded-2xl border border-white/8 bg-black/20 p-5">
             <p className="text-sm text-white/45 leading-relaxed">
-              Sorular için bize{" "}
-              <a href="mailto:contact@dblabs.site" className="text-brand-300 hover:text-brand-200">
-                contact@dblabs.site
-              </a>{" "}
-              adresinden ulaşabilirsin.
+              {lang === "en" ? (
+                <>Questions? Write to us at {contactAddress}.</>
+              ) : (
+                <>Sorular için bize {contactAddress} adresinden ulaşabilirsin.</>
+              )}
             </p>
           </div>
         </article>
