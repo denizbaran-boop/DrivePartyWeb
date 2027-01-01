@@ -1,15 +1,19 @@
-import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import { legalMetadata } from "@/components/legal/legalMetadata";
 
-export const metadata: Metadata = {
-  title: "Gizlilik Politikası — Drive Party",
-};
+export const metadata = legalMetadata({
+  title: "Gizlilik Politikası",
+  description: "Drive Party uygulamasının ve web sitesinin hangi bilgileri işlediği, kimin neyi gördüğü ve bilgilerin ne kadar saklandığı.",
+  path: "/privacy-policy",
+  languages: { tr: "/privacy-policy", en: "/en/privacy-policy" },
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Gizlilik Politikası"
       updatedAt="1 Ocak 2027"
+      translation={{ label: "English", href: "/en/privacy-policy" }}
       intro="Bu politika, Drive Party web sitesi ve yakında yayınlanacak sosyal sürüş uygulaması kapsamında kişisel verilerin nasıl ele alınacağını özetler."
       sections={[
         {
