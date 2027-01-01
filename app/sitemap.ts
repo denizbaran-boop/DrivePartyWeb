@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/privacy-policy",
     "/terms-of-use",
+    "/en/terms-of-use",
     "/cookie-policy",
     "/kvkk",
   ].map((path) => ({
